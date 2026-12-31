@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Calculator, ShieldCheck } from 'lucide-react';
 import { ProfileScreen } from './components/ProfileScreen';
 import { ThesisHero } from './components/ThesisHero';
@@ -18,6 +18,7 @@ import { formatSGD } from './utils/format';
 import type { ModelAssumptions, UserProfile } from './types';
 
 const CURRENT_YEAR = 2026;
+const STORAGE_KEY = 'srs101:state:v1';
 
 export type PresetId = 'moonshot' | 'young' | 'peak';
 
@@ -132,12 +133,38 @@ const PRESETS: Record<PresetId, { profile: UserProfile; assumptions?: Partial<Mo
   },
 };
 
+function loadSavedState(): { profile: UserProfile; assumptions: ModelAssumptions } {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { profile: DEFAULT_PROFILE, assumptions: DEFAULT_ASSUMPTIONS };
+    const parsed = JSON.parse(raw) as Partial<{
+      profile: Partial<UserProfile>;
+      assumptions: Partial<ModelAssumptions>;
+    }>;
+    return {
+      profile: { ...DEFAULT_PROFILE, ...parsed.profile },
+      assumptions: { ...DEFAULT_ASSUMPTIONS, ...parsed.assumptions },
+    };
+  } catch {
+    return { profile: DEFAULT_PROFILE, assumptions: DEFAULT_ASSUMPTIONS };
+  }
+}
+
 export function App() {
   const [step, setStep] = useState<'profile' | 'dashboard'>('profile');
-  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
-  const [assumptions, setAssumptions] = useState<ModelAssumptions>(DEFAULT_ASSUMPTIONS);
+  const [initialState] = useState(loadSavedState);
+  const [profile, setProfile] = useState<UserProfile>(initialState.profile);
+  const [assumptions, setAssumptions] = useState<ModelAssumptions>(initialState.assumptions);
   const [activePreset, setActivePreset] = useState<PresetId | null>(null);
   const dashboardHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile, assumptions }));
+    } catch {
+      // Ignore storage quota or private-browsing errors
+    }
+  }, [profile, assumptions]);
 
   const lockedRetirementAge = getLockedRetirementAge(profile.firstContributionCohort);
   const accumYears = useMemo(() => getAccumulationYears(profile), [profile]);
@@ -172,6 +199,17 @@ export function App() {
     setActivePreset(null);
   };
 
+  const handleReset = () => {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setProfile(DEFAULT_PROFILE);
+    setAssumptions(DEFAULT_ASSUMPTIONS);
+    setActivePreset(null);
+  };
+
   const handleOpenDashboard = () => {
     setStep('dashboard');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -194,6 +232,7 @@ export function App() {
           onChange={handleProfileChange}
           onSubmit={handleOpenDashboard}
           onApplyPreset={handleApplyPreset}
+          onReset={handleReset}
         />
       ) : (
         <>

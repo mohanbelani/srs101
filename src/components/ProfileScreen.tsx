@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Info,
   Plus,
+  RotateCcw,
   SlidersHorizontal,
   Sparkles,
   Trash2,
@@ -43,6 +44,7 @@ interface ProfileScreenProps {
   onChange: (next: UserProfile) => void;
   onSubmit: () => void;
   onApplyPreset: (presetId: PresetId) => void;
+  onReset: () => void;
 }
 
 export function ProfileScreen({
@@ -51,6 +53,7 @@ export function ProfileScreen({
   onChange,
   onSubmit,
   onApplyPreset,
+  onReset,
 }: ProfileScreenProps) {
   const formTitleId = useId();
   const [growthRatePct, setGrowthRatePct] = useState(4);
@@ -97,6 +100,21 @@ export function ProfileScreen({
     setBlankFields({});
     setErrors({});
     onApplyPreset(presetId);
+  };
+
+  const handleResetClick = () => {
+    setBlankFields({
+      currentAge: true,
+      annualSalary: true,
+      existingReliefs: true,
+      annualContribution: true,
+      existingSrsBalance: true,
+      pastSrsContributions: true,
+      pastTaxSavings: true,
+      otherRetirementIncome: true,
+    });
+    setErrors({});
+    onReset();
   };
 
   const lockedAge = getLockedRetirementAge(profile.firstContributionCohort);
@@ -373,6 +391,14 @@ export function ProfileScreen({
           >
             <Calendar className={`h-3.5 w-3.5 ${activePreset === 'peak' ? 'text-accent-dark' : 'text-accent'}`} aria-hidden="true" />
             Age 45 · S$320k · Peak Earner
+          </button>
+          <button
+            type="button"
+            onClick={handleResetClick}
+            className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-200 bg-transparent px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-slate-400 hover:bg-white hover:text-ink"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            Reset
           </button>
         </div>
       </header>
