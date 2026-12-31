@@ -281,7 +281,7 @@ export function ProfileScreen({
           Singapore Citizens &amp; PRs Only · YA 2024+ IRAS Brackets
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          Does SRS still win if your fund returns <span className="text-accent">50% a year</span>?
+          Model your SRS investments across <span className="text-accent">every scenario</span>
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
           Set up your profile below, choose a quick single-salary view or edit your income year by
