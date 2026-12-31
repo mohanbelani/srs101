@@ -1,0 +1,277 @@
+import { useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Calculator, ShieldCheck } from 'lucide-react';
+import { ProfileScreen } from './components/ProfileScreen';
+import { ThesisHero } from './components/ThesisHero';
+import { ReturnControls } from './components/ReturnControls';
+import { ChartsPanel } from './components/ChartsPanel';
+import { YearLedger } from './components/YearLedger';
+import { DisclaimerFooter } from './components/DisclaimerFooter';
+import { getLockedRetirementAge } from './engine/sgRules';
+import {
+  buildReturnSensitivityCurve,
+  findNominalCrossoverReturnPct,
+  getAccumulationYears,
+  getDrawdownYears,
+  runSrsSimulation,
+} from './engine/srsEngine';
+import { formatSGD } from './utils/format';
+import type { ModelAssumptions, UserProfile } from './types';
+
+const CURRENT_YEAR = 2026;
+
+export type PresetId = 'moonshot' | 'young' | 'peak';
+
+const DEFAULT_PROFILE: UserProfile = {
+  citizenship: 'sg-pr',
+  currentAge: 35,
+  currentYear: CURRENT_YEAR,
+  firstContributionCohort: 'not-started', // locked age 64 => 29 years accumulation
+  hasExistingSrs: false,
+  existingSrsBalance: 0,
+  pastSrsContributions: 0,
+  pastTaxSavings: 0,
+  pastTaxMode: 'simple',
+  pastTaxHistory: [],
+  annualSalary: 100_000,
+  existingReliefs: 5_000,
+  annualContribution: 15_300,
+  profileMode: 'simple',
+  yearlyPlan: {},
+  otherRetirementIncome: 0,
+};
+
+const DEFAULT_ASSUMPTIONS: ModelAssumptions = {
+  accumulationReturnPct: 8,
+  drawdownReturnPct: 8,
+  returnOverrides: {},
+  srsFeeDragPct: 0,
+  taxSavingsMode: 'spent',
+  taxSavingsReturnPct: 7,
+  drawdownStrategy: 'even',
+  customWithdrawals: {},
+};
+
+const PRESETS: Record<PresetId, { profile: UserProfile; assumptions?: Partial<ModelAssumptions> }> = {
+  moonshot: {
+    profile: {
+      ...DEFAULT_PROFILE,
+      currentAge: 54,
+      annualSalary: 200_000,
+      annualContribution: 15_300,
+      existingReliefs: 0,
+      hasExistingSrs: false,
+      existingSrsBalance: 0,
+      pastSrsContributions: 0,
+      pastTaxSavings: 0,
+      pastTaxMode: 'simple',
+      pastTaxHistory: [],
+      firstContributionCohort: 'post-2026-07',
+      profileMode: 'simple',
+      yearlyPlan: {},
+      otherRetirementIncome: 0,
+    },
+    assumptions: {
+      accumulationReturnPct: 50,
+      drawdownReturnPct: 0,
+      taxSavingsMode: 'same-as-srs',
+      srsFeeDragPct: 0,
+      returnOverrides: {},
+    },
+  },
+  young: {
+    profile: {
+      ...DEFAULT_PROFILE,
+      currentAge: 32,
+      annualSalary: 110_000,
+      annualContribution: 15_300,
+      existingReliefs: 5_000,
+      hasExistingSrs: true,
+      existingSrsBalance: 15_000,
+      pastSrsContributions: 15_300,
+      pastTaxSavings: 1_071,
+      pastTaxMode: 'simple',
+      pastTaxHistory: [],
+      firstContributionCohort: 'post-2026-07',
+      profileMode: 'simple',
+      yearlyPlan: {},
+      otherRetirementIncome: 0,
+    },
+    assumptions: {
+      accumulationReturnPct: 8,
+      drawdownReturnPct: 4,
+      taxSavingsMode: 'same-as-srs',
+      srsFeeDragPct: 0.3,
+      returnOverrides: {},
+    },
+  },
+  peak: {
+    profile: {
+      ...DEFAULT_PROFILE,
+      currentAge: 45,
+      annualSalary: 320_000,
+      annualContribution: 15_300,
+      existingReliefs: 12_000,
+      hasExistingSrs: true,
+      existingSrsBalance: 80_000,
+      pastSrsContributions: 61_200,
+      pastTaxSavings: 12_240,
+      pastTaxMode: 'simple',
+      pastTaxHistory: [],
+      firstContributionCohort: '2022-07-to-2026-06',
+      profileMode: 'simple',
+      yearlyPlan: {},
+      otherRetirementIncome: 30_000,
+    },
+    assumptions: {
+      accumulationReturnPct: 12,
+      drawdownReturnPct: 5,
+      taxSavingsMode: 'same-as-srs',
+      srsFeeDragPct: 0.25,
+      returnOverrides: {},
+    },
+  },
+};
+
+export function App() {
+  const [step, setStep] = useState<'profile' | 'dashboard'>('profile');
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
+  const [assumptions, setAssumptions] = useState<ModelAssumptions>(DEFAULT_ASSUMPTIONS);
+  const [activePreset, setActivePreset] = useState<PresetId | null>(null);
+  const dashboardHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  const lockedRetirementAge = getLockedRetirementAge(profile.firstContributionCohort);
+  const accumYears = useMemo(() => getAccumulationYears(profile), [profile]);
+  const drawdownYears = useMemo(() => getDrawdownYears(profile), [profile]);
+
+  const simulation = useMemo(
+    () => runSrsSimulation(profile, assumptions),
+    [profile, assumptions],
+  );
+
+  const nominalCrossoverReturnPct = useMemo(
+    () => findNominalCrossoverReturnPct(profile, assumptions),
+    [profile, assumptions],
+  );
+
+  const sensitivityData = useMemo(
+    () => buildReturnSensitivityCurve(profile, assumptions),
+    [profile, assumptions],
+  );
+
+  const handleApplyPreset = (presetId: PresetId) => {
+    const preset = PRESETS[presetId];
+    setProfile(preset.profile);
+    setActivePreset(presetId);
+    if (preset.assumptions) {
+      setAssumptions((prev) => ({ ...prev, ...preset.assumptions }));
+    }
+  };
+
+  const handleProfileChange = (next: UserProfile) => {
+    setProfile(next);
+    setActivePreset(null);
+  };
+
+  const handleOpenDashboard = () => {
+    setStep('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(() => {
+      dashboardHeadingRef.current?.focus();
+    });
+  };
+
+  const handleBackToProfile = () => {
+    setStep('profile');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-canvas text-ink">
+      {step === 'profile' ? (
+        <ProfileScreen
+          profile={profile}
+          activePreset={activePreset}
+          onChange={handleProfileChange}
+          onSubmit={handleOpenDashboard}
+          onApplyPreset={handleApplyPreset}
+        />
+      ) : (
+        <>
+          {/* Sticky Top Summary Bar */}
+          <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleBackToProfile}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-accent hover:text-accent-dark"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Edit Profile
+                </button>
+                <div>
+                  <h1
+                    ref={dashboardHeadingRef}
+                    tabIndex={-1}
+                    className="flex items-center gap-1.5 text-sm font-bold text-ink outline-none sm:text-base"
+                  >
+                    <Calculator className="h-4 w-4 text-accent" aria-hidden="true" />
+                    SRS Stress Test Dashboard
+                  </h1>
+                  <p className="text-[11px] text-muted sm:text-xs">
+                    Singaporean / PR · Age{' '}
+                    {profile.currentAge} → {lockedRetirementAge} ({accumYears.length} yrs) ·{' '}
+                    {profile.profileMode === 'detailed'
+                      ? 'Custom Year-by-Year Salary'
+                      : `${formatSGD(profile.annualSalary)}/yr`}{' '}
+                    · Other Ret. Inc: {formatSGD(profile.otherRetirementIncome)}/yr
+                  </p>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[11px] font-semibold text-accent-dark">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                50% Tax Concession · 10-Yr Drawdown
+              </div>
+            </div>
+          </header>
+
+          {/* Main Dashboard */}
+          <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:py-8">
+            <ThesisHero
+              summary={simulation.summary}
+              assumptions={assumptions}
+              nominalCrossoverReturnPct={nominalCrossoverReturnPct}
+            />
+
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-[340px_minmax(0,1fr)] xl:items-start">
+              <div className="xl:sticky xl:top-20">
+                <ReturnControls
+                  assumptions={assumptions}
+                  onChange={setAssumptions}
+                  accumYears={accumYears}
+                  drawdownYears={drawdownYears}
+                  currentAge={profile.currentAge}
+                  lockedRetirementAge={lockedRetirementAge}
+                />
+              </div>
+
+              <div className="min-w-0 space-y-6">
+                <ChartsPanel
+                  result={simulation}
+                  sensitivityData={sensitivityData}
+                  nominalCrossoverReturnPct={nominalCrossoverReturnPct}
+                />
+
+                <YearLedger result={simulation} />
+              </div>
+            </div>
+
+            <DisclaimerFooter showMethodology />
+          </main>
+        </>
+      )}
+    </div>
+  );
+}
+export default App;
