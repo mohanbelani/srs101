@@ -23,18 +23,18 @@ export type PresetId = 'moonshot' | 'young' | 'peak';
 
 const DEFAULT_PROFILE: UserProfile = {
   citizenship: 'sg-pr',
-  currentAge: 35,
+  currentAge: 0,
   currentYear: CURRENT_YEAR,
-  firstContributionCohort: 'not-started', // locked age 64 => 29 years accumulation
+  firstContributionCohort: 'not-started', // locked age 64
   hasExistingSrs: false,
   existingSrsBalance: 0,
   pastSrsContributions: 0,
   pastTaxSavings: 0,
   pastTaxMode: 'simple',
   pastTaxHistory: [],
-  annualSalary: 100_000,
-  existingReliefs: 5_000,
-  annualContribution: 15_300,
+  annualSalary: 0,
+  existingReliefs: 0,
+  annualContribution: 0,
   profileMode: 'simple',
   yearlyPlan: {},
   otherRetirementIncome: 0,

@@ -58,10 +58,51 @@ export function ProfileScreen({
   const [pastAvgSalary, setPastAvgSalary] = useState(profile.annualSalary);
   const [pastAvgReliefs, setPastAvgReliefs] = useState(profile.existingReliefs);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [blankFields, setBlankFields] = useState<Partial<Record<keyof UserProfile, boolean>>>(
+    () => ({
+      currentAge: profile.currentAge === 0,
+      annualSalary: profile.annualSalary === 0,
+      existingReliefs: profile.existingReliefs === 0,
+      annualContribution: profile.annualContribution === 0,
+      existingSrsBalance: profile.existingSrsBalance === 0,
+      pastSrsContributions: profile.pastSrsContributions === 0,
+      pastTaxSavings: profile.pastTaxSavings === 0,
+      otherRetirementIncome: profile.otherRetirementIncome === 0,
+    }),
+  );
+
+  const displayNumber = (key: keyof UserProfile, value: number, useLocale = true): string => {
+    if (value === 0 && blankFields[key]) return '';
+    return useLocale ? value.toLocaleString('en-SG') : String(value);
+  };
+
+  const handleNumericChange = (
+    key: keyof UserProfile,
+    raw: string,
+    max?: number,
+  ) => {
+    const trimmed = raw.trim();
+    if (trimmed === '') {
+      setBlankFields((prev) => ({ ...prev, [key]: true }));
+      updateField(key, 0 as UserProfile[typeof key]);
+      return;
+    }
+    const parsed = Math.max(0, Math.round(parseSafeNumber(trimmed, 0)));
+    const bounded = max !== undefined ? Math.min(max, parsed) : parsed;
+    setBlankFields((prev) => ({ ...prev, [key]: false }));
+    updateField(key, bounded as UserProfile[typeof key]);
+  };
+
+  const handlePresetClick = (presetId: PresetId) => {
+    setBlankFields({});
+    setErrors({});
+    onApplyPreset(presetId);
+  };
 
   const lockedAge = getLockedRetirementAge(profile.firstContributionCohort);
   const accumYears = useMemo(() => getAccumulationYears(profile), [profile]);
-  const isAlreadyRetired = accumYears.length === 0;
+  const hasValidAge = profile.currentAge >= 18 && profile.currentAge <= 75;
+  const isAlreadyRetired = hasValidAge && accumYears.length === 0;
 
   // Live Year-1 tax preview for Simple mode
   const simplePreview = useMemo(() => {
@@ -246,7 +287,7 @@ export function ProfileScreen({
     const nextErrors: Record<string, string> = {};
 
     if (profile.currentAge < 18 || profile.currentAge > 75) {
-      nextErrors.currentAge = 'Enter an age between 18 and 75.';
+      nextErrors.currentAge = 'Enter your current age (between 18 and 75).';
     }
     if (profile.annualContribution < 0 || profile.annualContribution > SG_SRS_RULES.annualContributionCap) {
       nextErrors.annualContribution = `Contribution must be between S$0 and ${formatSGD(SG_SRS_RULES.annualContributionCap)}.`;
@@ -296,7 +337,7 @@ export function ProfileScreen({
           </span>
           <button
             type="button"
-            onClick={() => onApplyPreset('moonshot')}
+            onClick={() => handlePresetClick('moonshot')}
             aria-pressed={activePreset === 'moonshot'}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               activePreset === 'moonshot'
@@ -309,7 +350,7 @@ export function ProfileScreen({
           </button>
           <button
             type="button"
-            onClick={() => onApplyPreset('young')}
+            onClick={() => handlePresetClick('young')}
             aria-pressed={activePreset === 'young'}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               activePreset === 'young'
@@ -322,7 +363,7 @@ export function ProfileScreen({
           </button>
           <button
             type="button"
-            onClick={() => onApplyPreset('peak')}
+            onClick={() => handlePresetClick('peak')}
             aria-pressed={activePreset === 'peak'}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               activePreset === 'peak'
@@ -399,11 +440,12 @@ export function ProfileScreen({
                 inputMode="numeric"
                 min={18}
                 max={75}
-                value={profile.currentAge}
-                onChange={(e) => updateField('currentAge', Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))))}
+                placeholder="e.g. 35"
+                value={displayNumber('currentAge', profile.currentAge, false)}
+                onChange={(e) => handleNumericChange('currentAge', e.target.value)}
                 aria-invalid={Boolean(errors.currentAge)}
                 aria-describedby={errors.currentAge ? 'err-age' : 'hint-age'}
-                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-semibold tabular-nums text-ink focus:border-accent"
+                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
               />
               {errors.currentAge ? (
                 <p id="err-age" className="mt-1 text-xs font-medium text-signal-loss" role="alert">
@@ -411,9 +453,11 @@ export function ProfileScreen({
                 </p>
               ) : (
                 <p id="hint-age" className="mt-1 text-xs text-muted">
-                  {isAlreadyRetired
-                    ? 'Already at or past your locked-in statutory retirement age.'
-                    : `${accumYears.length} contribution years remaining to locked age ${lockedAge}.`}
+                  {!hasValidAge
+                    ? 'Enter your age (18–75) to calculate years to retirement.'
+                    : isAlreadyRetired
+                      ? 'Already at or past your locked-in statutory retirement age.'
+                      : `${accumYears.length} contribution years remaining to locked age ${lockedAge}.`}
                 </p>
               )}
             </div>
@@ -481,15 +525,11 @@ export function ProfileScreen({
                   name="existingSrsBalance"
                   type="text"
                   inputMode="numeric"
-                  value={profile.existingSrsBalance.toLocaleString('en-SG')}
-                  onChange={(e) =>
-                    updateField(
-                      'existingSrsBalance',
-                      Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
-                    )
-                  }
+                  placeholder="e.g. 45,000"
+                  value={displayNumber('existingSrsBalance', profile.existingSrsBalance)}
+                  onChange={(e) => handleNumericChange('existingSrsBalance', e.target.value)}
                   aria-invalid={Boolean(errors.existingSrsBalance)}
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                 />
               </div>
               {errors.existingSrsBalance ? (
@@ -516,15 +556,11 @@ export function ProfileScreen({
                   name="pastSrsContributions"
                   type="text"
                   inputMode="numeric"
-                  value={profile.pastSrsContributions.toLocaleString('en-SG')}
-                  onChange={(e) =>
-                    updateField(
-                      'pastSrsContributions',
-                      Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
-                    )
-                  }
+                  placeholder="e.g. 30,600"
+                  value={displayNumber('pastSrsContributions', profile.pastSrsContributions)}
+                  onChange={(e) => handleNumericChange('pastSrsContributions', e.target.value)}
                   aria-invalid={Boolean(errors.pastSrsContributions)}
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                 />
               </div>
               {errors.pastSrsContributions ? (
@@ -672,15 +708,11 @@ export function ProfileScreen({
                               name="pastTaxSavings"
                               type="text"
                               inputMode="numeric"
-                              value={profile.pastTaxSavings.toLocaleString('en-SG')}
-                              onChange={(e) =>
-                                updateField(
-                                  'pastTaxSavings',
-                                  Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
-                                )
-                              }
+                              placeholder="e.g. 3,500"
+                              value={displayNumber('pastTaxSavings', profile.pastTaxSavings)}
+                              onChange={(e) => handleNumericChange('pastTaxSavings', e.target.value)}
                               aria-invalid={Boolean(errors.pastTaxSavings)}
-                              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                             />
                           </div>
                         </div>
@@ -1094,12 +1126,11 @@ export function ProfileScreen({
                       name="annualSalary"
                       type="text"
                       inputMode="numeric"
-                      value={profile.annualSalary.toLocaleString('en-SG')}
-                      onChange={(e) =>
-                        updateField('annualSalary', Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))))
-                      }
+                      placeholder="e.g. 100,000"
+                      value={displayNumber('annualSalary', profile.annualSalary)}
+                      onChange={(e) => handleNumericChange('annualSalary', e.target.value)}
                       aria-describedby="hint-salary"
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                     />
                   </div>
                   <p id="hint-salary" className="mt-1 text-xs text-muted">
@@ -1121,12 +1152,11 @@ export function ProfileScreen({
                       name="existingReliefs"
                       type="text"
                       inputMode="numeric"
-                      value={profile.existingReliefs.toLocaleString('en-SG')}
-                      onChange={(e) =>
-                        updateField('existingReliefs', Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))))
-                      }
+                      placeholder="e.g. 5,000"
+                      value={displayNumber('existingReliefs', profile.existingReliefs)}
+                      onChange={(e) => handleNumericChange('existingReliefs', e.target.value)}
                       aria-describedby="hint-reliefs"
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                     />
                   </div>
                   <p id="hint-reliefs" className="mt-1 text-xs text-muted">
@@ -1142,7 +1172,10 @@ export function ProfileScreen({
                     </label>
                     <button
                       type="button"
-                      onClick={() => updateField('annualContribution', SG_SRS_RULES.annualContributionCap)}
+                      onClick={() => {
+                        setBlankFields((prev) => ({ ...prev, annualContribution: false }));
+                        updateField('annualContribution', SG_SRS_RULES.annualContributionCap);
+                      }}
                       className="text-xs font-semibold text-accent hover:underline"
                     >
                       Set Max (S$15,300)
@@ -1157,18 +1190,17 @@ export function ProfileScreen({
                       name="annualContribution"
                       type="text"
                       inputMode="numeric"
-                      value={profile.annualContribution.toLocaleString('en-SG')}
+                      placeholder="e.g. 15,300"
+                      value={displayNumber('annualContribution', profile.annualContribution)}
                       onChange={(e) =>
-                        updateField(
+                        handleNumericChange(
                           'annualContribution',
-                          Math.min(
-                            SG_SRS_RULES.annualContributionCap,
-                            Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
-                          ),
+                          e.target.value,
+                          SG_SRS_RULES.annualContributionCap,
                         )
                       }
                       aria-invalid={Boolean(errors.annualContribution)}
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                     />
                   </div>
                   {errors.annualContribution ? (
@@ -1477,14 +1509,10 @@ export function ProfileScreen({
                   name="otherRetirementIncome"
                   type="text"
                   inputMode="numeric"
-                  value={profile.otherRetirementIncome.toLocaleString('en-SG')}
-                  onChange={(e) =>
-                    updateField(
-                      'otherRetirementIncome',
-                      Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
-                    )
-                  }
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink focus:border-accent"
+                  placeholder="0"
+                  value={displayNumber('otherRetirementIncome', profile.otherRetirementIncome)}
+                  onChange={(e) => handleNumericChange('otherRetirementIncome', e.target.value)}
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                 />
               </div>
             </div>
@@ -1495,9 +1523,15 @@ export function ProfileScreen({
         <div className="flex flex-col items-stretch justify-between gap-4 rounded-2xl border border-accent/25 bg-ink px-6 py-5 text-white shadow-lg sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-teal-300">
-              <span>{accumYears.length} contribution yrs</span>
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              <span>10-yr penalty-free drawdown (Age {lockedAge}–{lockedAge + 9})</span>
+              {hasValidAge ? (
+                <>
+                  <span>{accumYears.length} contribution yrs</span>
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  <span>10-yr penalty-free drawdown (Age {lockedAge}–{lockedAge + 9})</span>
+                </>
+              ) : (
+                <span>Enter your age above to see your timeline (or pick a quick preset)</span>
+              )}
             </div>
             <p className="mt-0.5 text-xs text-slate-300">
               Next: Fine-tune yearly investment returns (including 50%/yr stress tests) &amp; compare
