@@ -237,14 +237,14 @@ export function App() {
         />
       ) : (
         <>
-          {/* Sticky Top Summary Bar */}
-          <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+          {/* Sticky Top Editorial Bar */}
+          <header className="sticky top-0 z-30 border-b-2 border-brass bg-ink text-canvas">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <button
                   type="button"
                   onClick={handleBackToProfile}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-accent hover:text-accent-dark"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border border-canvas/30 bg-white/10 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-canvas transition hover:border-brass hover:bg-white/20"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   Edit Profile
@@ -253,14 +253,13 @@ export function App() {
                   <h1
                     ref={dashboardHeadingRef}
                     tabIndex={-1}
-                    className="flex items-center gap-1.5 text-sm font-bold text-ink outline-none sm:text-base"
+                    className="flex items-center gap-2 font-serif text-base font-medium tracking-tight text-white outline-none sm:text-lg"
                   >
-                    <Calculator className="h-4 w-4 text-accent" aria-hidden="true" />
-                    SRS Stress Test Dashboard
+                    <Calculator className="h-4 w-4 text-brass-light" aria-hidden="true" />
+                    SRS 101 · Scenario Ledger
                   </h1>
-                  <p className="text-[11px] text-muted sm:text-xs">
-                    Singaporean / PR · Age{' '}
-                    {profile.currentAge} → {lockedRetirementAge} ({accumYears.length} yrs) ·{' '}
+                  <p className="font-mono text-[10px] tracking-wide text-canvas/75 sm:text-[11px]">
+                    Singaporean / PR · Age {profile.currentAge} → {lockedRetirementAge} ({accumYears.length} yrs) ·{' '}
                     {profile.profileMode === 'detailed'
                       ? 'Custom Year-by-Year Salary'
                       : `${formatSGD(profile.annualSalary)}/yr`}{' '}
@@ -269,9 +268,9 @@ export function App() {
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[11px] font-semibold text-accent-dark">
+              <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-brass/50 bg-brass/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-brass-light">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                50% Tax Concession · 10-Yr Drawdown
+                50% Concession · 10-Yr Drawdown
               </div>
             </div>
           </header>

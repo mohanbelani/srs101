@@ -18,19 +18,21 @@ export function DisclaimerFooter({ showMethodology = false }: DisclaimerFooterPr
   return (
     <footer
       aria-label="Creator info, methodology, and legal disclaimer"
-      className="mt-8 space-y-4"
+      className="mt-10 space-y-4"
     >
-      {/* Creator Attribution / Visibility Card */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-medium text-ink">{CREATOR_INFO.tagline}</p>
+      <div className="double-rule" aria-hidden="true" />
+
+      {/* Creator Attribution / Visibility Strip */}
+      <div className="flex flex-col gap-3 rounded-[2px] border border-rule-strong bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-serif text-[1.02rem] italic text-ink">{CREATOR_INFO.tagline}</p>
 
         <a
           href={CREATOR_INFO.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#0A66C2] py-1.5 pl-1.5 pr-4 text-xs font-semibold text-white shadow-sm transition hover:bg-[#004182]"
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-ink py-1 pl-1.5 pr-4 text-xs font-semibold text-canvas transition hover:bg-accent"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20 ring-1 ring-white/40">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/15 ring-1 ring-brass/70">
             {!avatarFailed ? (
               <img
                 src={CREATOR_INFO.avatarPath}
@@ -39,31 +41,31 @@ export function DisclaimerFooter({ showMethodology = false }: DisclaimerFooterPr
                 className="h-full w-full object-cover"
               />
             ) : (
-              <User className="h-4 w-4 text-white" aria-hidden="true" />
+              <User className="h-3.5 w-3.5 text-canvas" aria-hidden="true" />
             )}
           </span>
-          <Linkedin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <Linkedin className="h-3.5 w-3.5 shrink-0 text-brass-light" aria-hidden="true" />
           <span>Connect on LinkedIn</span>
         </a>
       </div>
 
       {/* Methodology & Legal Disclaimer */}
-      <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs leading-relaxed text-muted shadow-sm">
+      <div className="rounded-[2px] border border-rule bg-surface-muted/80 px-5 py-4 text-xs leading-relaxed text-muted">
         {showMethodology && (
-          <p className="mb-3 border-b border-slate-100 pb-3">
-            <strong className="text-ink">Methodology:</strong> Modeled exclusively for Singapore
-            Citizens and Permanent Residents using YA 2024+ IRAS progressive resident tax rates, the
-            S$15,300 annual SRS contribution cap, and the S$80,000 overall personal income tax
-            relief cap. Contributions occur at the start of each accumulation year; withdrawals
-            occur at the end of each drawdown year (with remaining balance continuing to compound).
-            All figures are in nominal SGD and exclude ad-hoc government personal income tax
-            rebates.
+          <p className="mb-3 border-b border-rule pb-3">
+            <strong className="font-semibold text-ink">Methodology:</strong> Modeled exclusively for
+            Singapore Citizens and Permanent Residents using YA 2024+ IRAS progressive resident tax
+            rates, the S$15,300 annual SRS contribution cap, and the S$80,000 overall personal
+            income tax relief cap. Contributions occur at the start of each accumulation year;
+            withdrawals occur at the end of each drawdown year (with remaining balance continuing to
+            compound). All figures are in nominal SGD and exclude ad-hoc government personal income
+            tax rebates.
           </p>
         )}
 
         <div className="flex items-start gap-2.5">
           <ShieldAlert
-            className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-brass"
             aria-hidden="true"
           />
           <div className="space-y-2">

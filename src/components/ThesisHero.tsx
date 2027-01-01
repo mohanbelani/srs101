@@ -39,8 +39,6 @@ export function ThesisHero({
     totalPastContributions,
   } = summary;
 
-  // Use true total principal contributed (past + future). If user entered an existing balance
-  // without specifying past contributions, fall back to counting the starting balance.
   const totalPrincipal =
     totalPastContributions > 0
       ? totalContributed
@@ -84,81 +82,83 @@ export function ThesisHero({
   return (
     <section aria-label="Thesis verdict summary" className="space-y-4">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Card 1: Direct Nominal Tax Question */}
+        {/* Card 1: Simple Dollar-for-Dollar Tax Check */}
         <article
-          className={`rounded-2xl border p-5 shadow-sm ${
+          className={`flex flex-col justify-between rounded-[2px] border bg-surface p-6 ${
             didNominalTaxExceedSavings
-              ? 'border-amber-300 bg-signal-warn-bg/60'
-              : 'border-emerald-200 bg-signal-win-bg/60'
+              ? 'border-brass/60 border-t-[3px] border-t-brass'
+              : 'border-accent/50 border-t-[3px] border-t-accent'
           }`}
         >
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                1. Simple Dollar-for-Dollar Tax Check
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                01 · Simple Dollar-for-Dollar Tax Check
               </p>
               <span
-                className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
+                className={`inline-flex shrink-0 items-center gap-1 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
                   didNominalTaxExceedSavings
-                    ? 'bg-amber-200/80 text-amber-950'
-                    : 'bg-emerald-200/80 text-emerald-950'
+                    ? 'border-brass/40 bg-signal-warn-bg text-signal-warn'
+                    : 'border-accent/35 bg-signal-win-bg text-signal-win'
                 }`}
               >
                 {didNominalTaxExceedSavings ? (
                   <>
-                    <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     YES — Paid more tax
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                     NO — Saved more tax
                   </>
                 )}
               </span>
             </div>
-            <h2 className="text-base font-bold text-ink sm:whitespace-nowrap">
+            <h2 className="font-serif text-[1.18rem] font-medium leading-snug tracking-tight text-ink sm:whitespace-nowrap">
               Did you pay more exit tax than you saved upfront?
             </h2>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-3 border-t border-black/10 pt-4">
+          <div className="double-rule my-4" aria-hidden="true" />
+
+          <div className="grid grid-cols-3 gap-4">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                 {summary.totalPastTaxSaved > 0
                   ? 'Tax Saved (Past + Future)'
                   : 'Tax Saved (Working Yrs)'}
               </div>
-              <div className="mt-0.5 text-lg font-extrabold tabular-nums text-signal-win">
+              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-signal-win">
                 {formatSGD(totalNominalTaxSaved, true)}
               </div>
-              <div className="text-[11px] text-muted">
+              <div className="mt-0.5 text-[11px] text-muted">
                 Avg {formatPct(averageEntryMarginalRatePct)} bracket
               </div>
             </div>
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+            <div className="border-l border-rule pl-4">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                 {totalNominalEarlyPenalty > 0 ? 'Exit Tax + 5% Penalty' : 'Exit Tax Paid (10-Yr WD)'}
               </div>
-              <div className="mt-0.5 text-lg font-extrabold tabular-nums text-ink">
+              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">
                 {formatSGD(totalNominalSrsTaxAndPenalty, true)}
               </div>
-              <div className="text-[11px] text-muted">
+              <div className="mt-0.5 text-[11px] text-muted">
                 Avg {formatPct(averageEffectiveExitRatePct)} eff. rate
               </div>
             </div>
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+            <div className="border-l border-rule pl-4">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                 Net Tax Outcome
               </div>
               <div
-                className={`mt-0.5 text-lg font-extrabold tabular-nums ${
+                className={`mt-1 font-mono text-xl font-semibold tabular-nums ${
                   nominalTaxExcess > 0 ? 'text-signal-warn' : 'text-signal-win'
                 }`}
               >
                 {formatSGD(Math.abs(nominalTaxExcess), true)}
               </div>
-              <div className="text-[11px] text-muted">
+              <div className="mt-0.5 text-[11px] text-muted">
                 {nominalTaxExcess > 0
                   ? 'more tax paid than saved'
                   : 'saved more than paid'}
@@ -166,9 +166,9 @@ export function ThesisHero({
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-black/10 pt-2.5 text-xs text-muted">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 text-[11px] text-muted">
             <span>Ignores compounding of your tax savings.</span>
-            <span className="shrink-0 font-semibold text-ink">
+            <span className="shrink-0 font-mono font-medium text-ink">
               {nominalCrossoverReturnPct !== null
                 ? `Exit tax exceeds savings at ${formatPct(nominalCrossoverReturnPct, 1)}/yr`
                 : 'Exit tax stays lower up to 100%/yr'}
@@ -176,79 +176,81 @@ export function ThesisHero({
           </div>
         </article>
 
-        {/* Card 2: True Time-Adjusted Wealth Comparison */}
+        {/* Card 2: Final Wealth After Tax */}
         <article
-          className={`rounded-2xl border p-5 shadow-sm ${
+          className={`flex flex-col justify-between rounded-[2px] border bg-surface p-6 ${
             doesSrsBeatCash
-              ? 'border-emerald-300 bg-signal-win-bg/70'
-              : 'border-rose-300 bg-signal-loss-bg/70'
+              ? 'border-accent/60 border-t-[3px] border-t-accent'
+              : 'border-signal-loss/55 border-t-[3px] border-t-signal-loss'
           }`}
         >
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                2. Final Wealth After Tax (End of 10-Yr Drawdown)
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                02 · Final Wealth After Tax (End of 10-Yr Drawdown)
               </p>
               <span
-                className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
+                className={`inline-flex shrink-0 items-center gap-1 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
                   doesSrsBeatCash
-                    ? 'bg-emerald-200/80 text-emerald-950'
-                    : 'bg-rose-200/80 text-rose-950'
+                    ? 'border-accent/35 bg-signal-win-bg text-signal-win'
+                    : 'border-signal-loss/35 bg-signal-loss-bg text-signal-loss'
                 }`}
               >
                 {doesSrsBeatCash ? (
                   <>
-                    <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    <TrendingUp className="h-3 w-3" aria-hidden="true" />
                     SRS WINS
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    <TrendingDown className="h-3 w-3" aria-hidden="true" />
                     CASH WINS
                   </>
                 )}
               </span>
             </div>
-            <h2 className="text-base font-bold text-ink sm:whitespace-nowrap">
+            <h2 className="font-serif text-[1.18rem] font-medium leading-snug tracking-tight text-ink sm:whitespace-nowrap">
               Which leaves you with more cash in hand: SRS or Cash?
             </h2>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-3 border-t border-black/10 pt-4">
+          <div className="double-rule my-4" aria-hidden="true" />
+
+          <div className="grid grid-cols-3 gap-4">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                 With SRS (After Tax)
               </div>
-              <div className="mt-0.5 text-lg font-extrabold tabular-nums text-ink">
+              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">
                 {formatSGD(srsPathFinalWealth, true)}
               </div>
-              <div className="text-[11px] text-muted">
+              <div className="mt-0.5 text-[11px] text-muted">
                 {assumptions.taxSavingsMode === 'spent'
                   ? `Incl. ${formatSGD(reinvestedTaxSavingsAtEnd, true)} tax savings (0% growth)`
                   : `Incl. ${formatSGD(reinvestedTaxSavingsAtEnd, true)} tax savings`}
               </div>
             </div>
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+            <div className="border-l border-rule pl-4">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                 Without SRS (Cash Only)
               </div>
-              <div className="mt-0.5 text-lg font-extrabold tabular-nums text-ink">
+              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">
                 {formatSGD(directCashFinalWealth, true)}
               </div>
-              <div className="text-[11px] text-muted">Same contribution, S$0 exit tax</div>
+              <div className="mt-0.5 text-[11px] text-muted">Same contribution, S$0 exit tax</div>
             </div>
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+            <div className="border-l border-rule pl-4">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                 Difference
               </div>
               <div
-                className={`mt-0.5 text-lg font-extrabold tabular-nums ${
+                className={`mt-1 font-mono text-xl font-semibold tabular-nums ${
                   doesSrsBeatCash ? 'text-signal-win' : 'text-signal-loss'
                 }`}
               >
                 {formatSGD(Math.abs(netWealthDelta), true)}
               </div>
-              <div className="text-[11px] text-muted">
+              <div className="mt-0.5 text-[11px] text-muted">
                 {doesSrsBeatCash
                   ? `more with SRS (+${formatPct(Math.abs(netWealthDeltaPct), 1)})`
                   : `more with Cash (+${formatPct(Math.abs(netWealthDeltaPct), 1)})`}
@@ -256,15 +258,15 @@ export function ThesisHero({
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-2.5 text-xs text-muted">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 text-[11px] text-muted">
             {assumptions.taxSavingsMode === 'spent' ? (
               <span>
-                Tax savings counted at face value (<strong className="text-ink">{formatSGD(totalNominalTaxSaved, true)}</strong>, 0% growth — no compounding).
+                Tax savings counted at face value (<strong className="font-mono text-ink">{formatSGD(totalNominalTaxSaved, true)}</strong>, 0% growth — no compounding).
               </span>
             ) : assumptions.taxSavingsMode === 'custom-rate' ? (
               <span>
                 Tax savings reinvested outside SRS at{' '}
-                <strong className="text-ink">{formatPct(assumptions.taxSavingsReturnPct, 1)}/yr</strong>{' '}
+                <strong className="font-mono text-ink">{formatPct(assumptions.taxSavingsReturnPct, 1)}/yr</strong>{' '}
                 during working years.
               </span>
             ) : (
@@ -276,13 +278,13 @@ export function ThesisHero({
         </article>
       </div>
 
-      {/* Plain-English Insight Bar */}
-      <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-        <Scale className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-        <div className="text-sm leading-relaxed">
-          <strong className="font-bold text-ink">{insightTitle}</strong>{' '}
-          <span className="text-muted">{insightBody}</span>
-        </div>
+      {/* Editorial Insight Dispatch */}
+      <div className="flex items-start gap-3.5 rounded-[2px] border border-rule-strong bg-ink px-5 py-4 text-canvas">
+        <Scale className="mt-0.5 h-4 w-4 shrink-0 text-brass-light" aria-hidden="true" />
+        <p className="text-sm leading-relaxed">
+          <strong className="font-serif text-base font-medium text-white">{insightTitle}</strong>{' '}
+          <span className="text-canvas/80">{insightBody}</span>
+        </p>
       </div>
     </section>
   );

@@ -332,70 +332,85 @@ export function ProfileScreen({
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
-      {/* Editorial Hero Header */}
-      <header className="mb-8">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3 py-1 text-xs font-semibold tracking-wide text-accent-dark">
-          <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-          Singapore Citizens &amp; PRs Only · YA 2024+ IRAS Brackets
+    <div className="min-h-screen">
+      {/* Archival Masthead Band */}
+      <div className="border-b-2 border-brass bg-ink text-canvas">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+          <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">
+            <Calculator className="h-3.5 w-3.5 text-brass-light" aria-hidden="true" />
+            <span>SRS 101</span>
+            <span className="text-canvas/40">/</span>
+            <span className="text-canvas/75">Singapore Edition</span>
+          </div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-brass-light">
+            Citizens &amp; PRs · YA 2024+ IRAS Brackets
+          </div>
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          Model your SRS investments across <span className="text-accent">every scenario</span>
-        </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
-          Set up your profile below, choose a quick single-salary view or edit your income year by
-          year, and stress-test whether future SRS withdrawal taxes outweigh your upfront income tax
-          savings.
-        </p>
+      </div>
 
-        {/* Quick Preset Scenarios */}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Quick presets:
-          </span>
-          <button
-            type="button"
-            onClick={() => handlePresetClick('moonshot')}
-            aria-pressed={activePreset === 'moonshot'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-              activePreset === 'moonshot'
-                ? 'border-accent bg-accent-soft text-accent-dark ring-1 ring-accent'
-                : 'border-slate-300 bg-white text-ink hover:border-accent hover:bg-accent-soft hover:text-accent-dark'
-            }`}
-          >
-            <Sparkles className={`h-3.5 w-3.5 ${activePreset === 'moonshot' ? 'text-accent-dark' : 'text-accent'}`} aria-hidden="true" />
-            Age 54 · S$200k · 10-yr Thesis
-          </button>
-          <button
-            type="button"
-            onClick={() => handlePresetClick('young')}
-            aria-pressed={activePreset === 'young'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-              activePreset === 'young'
-                ? 'border-accent bg-accent-soft text-accent-dark ring-1 ring-accent'
-                : 'border-slate-300 bg-white text-ink hover:border-accent hover:bg-accent-soft hover:text-accent-dark'
-            }`}
-          >
-            <TrendingUp className={`h-3.5 w-3.5 ${activePreset === 'young' ? 'text-accent-dark' : 'text-accent'}`} aria-hidden="true" />
-            Age 32 · S$110k · Long Horizon
-          </button>
-          <button
-            type="button"
-            onClick={() => handlePresetClick('peak')}
-            aria-pressed={activePreset === 'peak'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-              activePreset === 'peak'
-                ? 'border-accent bg-accent-soft text-accent-dark ring-1 ring-accent'
-                : 'border-slate-300 bg-white text-ink hover:border-accent hover:bg-accent-soft hover:text-accent-dark'
-            }`}
-          >
-            <Calendar className={`h-3.5 w-3.5 ${activePreset === 'peak' ? 'text-accent-dark' : 'text-accent'}`} aria-hidden="true" />
-            Age 45 · S$320k · Peak Earner
-          </button>
-          <button
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+        {/* Editorial Hero Header */}
+        <header className="mb-8">
+          <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl">
+            Model your SRS investments across{' '}
+            <em className="italic text-accent">every scenario.</em>
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            Set up your profile below, choose a quick single-salary view or edit your income year by
+            year, and stress-test whether future SRS withdrawal taxes outweigh your upfront income
+            tax savings.
+          </p>
+
+          <div className="double-rule my-6" aria-hidden="true" />
+
+          {/* Quick Preset Scenarios */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+              Sample Profiles
+            </span>
+            <button
+              type="button"
+              onClick={() => handlePresetClick('moonshot')}
+              aria-pressed={activePreset === 'moonshot'}
+              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                activePreset === 'moonshot'
+                  ? 'border-ink bg-ink text-canvas'
+                  : 'border-rule-strong bg-surface text-ink hover:border-ink'
+              }`}
+            >
+              <Sparkles className={`h-3.5 w-3.5 ${activePreset === 'moonshot' ? 'text-brass-light' : 'text-brass'}`} aria-hidden="true" />
+              Age 54 · S$200k · 10-yr Thesis
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePresetClick('young')}
+              aria-pressed={activePreset === 'young'}
+              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                activePreset === 'young'
+                  ? 'border-ink bg-ink text-canvas'
+                  : 'border-rule-strong bg-surface text-ink hover:border-ink'
+              }`}
+            >
+              <TrendingUp className={`h-3.5 w-3.5 ${activePreset === 'young' ? 'text-brass-light' : 'text-accent'}`} aria-hidden="true" />
+              Age 32 · S$110k · Long Horizon
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePresetClick('peak')}
+              aria-pressed={activePreset === 'peak'}
+              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                activePreset === 'peak'
+                  ? 'border-ink bg-ink text-canvas'
+                  : 'border-rule-strong bg-surface text-ink hover:border-ink'
+              }`}
+            >
+              <Calendar className={`h-3.5 w-3.5 ${activePreset === 'peak' ? 'text-brass-light' : 'text-accent'}`} aria-hidden="true" />
+              Age 45 · S$320k · Peak Earner
+            </button>
+            <button
             type="button"
             onClick={handleResetClick}
-            className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-200 bg-transparent px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-slate-400 hover:bg-white hover:text-ink"
+            className="ml-auto inline-flex items-center gap-1 rounded-[2px] border border-rule bg-transparent px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-slate-400 hover:bg-white hover:text-ink"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset
@@ -414,15 +429,15 @@ export function ProfileScreen({
         </h2>
 
         {/* Section 1: Personal Basics */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-5 flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <section className="rounded-[2px] border border-rule-strong border-t-[3px] border-t-ink bg-surface p-6">
+          <div className="mb-5 flex items-start justify-between gap-4 border-b border-rule pb-4">
             <div>
-              <h3 className="text-lg font-bold text-ink">1. Starting Profile</h3>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brass-dark">Section 01</p><h3 className="mt-0.5 font-serif text-2xl font-medium text-ink">Starting Profile</h3>
               <p className="mt-0.5 text-sm text-muted">
                 Determines your S$15,300 cap, locked-in statutory retirement age, and time horizon.
               </p>
             </div>
-            <div className="rounded-xl bg-accent-soft px-3.5 py-2 text-right">
+            <div className="rounded-[2px] border border-accent/30 bg-accent-soft px-4 py-2 text-right">
               <div className="text-[11px] font-semibold uppercase tracking-wide text-accent-dark">
                 Locked Retirement Age
               </div>
@@ -438,14 +453,14 @@ export function ProfileScreen({
               <legend className="mb-2 text-sm font-semibold text-ink">
                 Residency Status
               </legend>
-              <label className="flex min-h-[48px] cursor-default items-center gap-2.5 rounded-xl border border-accent bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-dark ring-1 ring-accent">
+              <label className="flex min-h-[48px] cursor-default items-center gap-2.5 rounded-[2px] border border-ink bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-dark ring-1 ring-accent">
                 <input
                   type="radio"
                   name="citizenship"
                   value="sg-pr"
                   checked
                   readOnly
-                  className="h-4 w-4 accent-[#0f766e]"
+                  className="h-4 w-4 accent-[#196a5e]"
                 />
                 Singaporean / PR
               </label>
@@ -471,7 +486,7 @@ export function ProfileScreen({
                 onChange={(e) => handleNumericChange('currentAge', e.target.value)}
                 aria-invalid={Boolean(errors.currentAge)}
                 aria-describedby={errors.currentAge ? 'err-age' : 'hint-age'}
-                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white px-3.5 py-2 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
               />
               {errors.currentAge ? (
                 <p id="err-age" className="mt-1 text-xs font-medium text-signal-loss" role="alert">
@@ -490,7 +505,7 @@ export function ProfileScreen({
           </div>
 
           {/* Existing SRS Portfolio Toggle */}
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="mt-6 rounded-[2px] border border-rule bg-surface-muted/80 p-4">
             <label
               htmlFor="toggle-hasExistingSrs"
               className="flex cursor-pointer items-center justify-between gap-4"
@@ -515,7 +530,7 @@ export function ProfileScreen({
                 />
                 <span
                   aria-hidden="true"
-                  className="h-8 w-[72px] rounded-full bg-slate-300 transition peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2"
+                  className="h-8 w-[72px] rounded-[2px] bg-rule-strong transition peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2"
                 />
                 <span
                   aria-hidden="true"
@@ -531,13 +546,13 @@ export function ProfileScreen({
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1 h-6 w-6 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-10"
+                  className="pointer-events-none absolute left-1 h-6 w-6 rounded-[1px] bg-white shadow-sm transition-transform peer-checked:translate-x-10"
                 />
               </span>
             </label>
 
             {profile.hasExistingSrs && (
-              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-slate-200 pt-4 md:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-rule pt-4 md:grid-cols-2">
                 <div>
                   <label htmlFor="field-existingSrsBalance" className="mb-1.5 block text-sm font-semibold text-ink">
                     Current SRS Portfolio
@@ -555,7 +570,7 @@ export function ProfileScreen({
                   value={displayNumber('existingSrsBalance', profile.existingSrsBalance)}
                   onChange={(e) => handleNumericChange('existingSrsBalance', e.target.value)}
                   aria-invalid={Boolean(errors.existingSrsBalance)}
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                  className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                 />
               </div>
               {errors.existingSrsBalance ? (
@@ -586,7 +601,7 @@ export function ProfileScreen({
                   value={displayNumber('pastSrsContributions', profile.pastSrsContributions)}
                   onChange={(e) => handleNumericChange('pastSrsContributions', e.target.value)}
                   aria-invalid={Boolean(errors.pastSrsContributions)}
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                  className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                 />
               </div>
               {errors.pastSrsContributions ? (
@@ -612,7 +627,7 @@ export function ProfileScreen({
                   : null;
 
               return (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs md:col-span-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 text-xs md:col-span-2">
                   <span className="font-semibold text-muted">
                     Growth already achieved in SRS:
                   </span>
@@ -670,7 +685,7 @@ export function ProfileScreen({
                 Math.abs(totalPastRowContrib - profile.pastSrsContributions) > 1;
 
               return (
-                <div className="space-y-3 border-t border-slate-200 pt-3.5 md:col-span-2">
+                <div className="space-y-3 border-t border-rule pt-3.5 md:col-span-2">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <div className="text-sm font-semibold text-ink">
@@ -685,7 +700,7 @@ export function ProfileScreen({
 
                     <fieldset className="shrink-0">
                       <legend className="sr-only">Past tax savings input mode</legend>
-                      <div className="inline-flex rounded-lg border border-slate-200 bg-slate-200/70 p-0.5">
+                      <div className="inline-flex rounded-[2px] border border-rule-strong bg-surface-muted p-0.5">
                         {(
                           [
                             { id: 'simple', label: 'Simple Total' },
@@ -738,7 +753,7 @@ export function ProfileScreen({
                               value={displayNumber('pastTaxSavings', profile.pastTaxSavings)}
                               onChange={(e) => handleNumericChange('pastTaxSavings', e.target.value)}
                               aria-invalid={Boolean(errors.pastTaxSavings)}
-                              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                              className="min-h-[44px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                             />
                           </div>
                         </div>
@@ -753,7 +768,7 @@ export function ProfileScreen({
                             setShowPastEstimator((prev) => !prev);
                           }}
                           aria-expanded={showPastEstimator}
-                          className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-accent-dark transition hover:border-accent hover:bg-accent-soft"
+                          className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-[2px] border border-rule-strong bg-white px-3.5 py-2 text-xs font-semibold text-accent-dark transition hover:border-accent hover:bg-accent-soft"
                         >
                           {showPastEstimator
                             ? 'Hide past salary estimator'
@@ -762,7 +777,7 @@ export function ProfileScreen({
                       </div>
 
                       {showPastEstimator && (
-                        <div className="space-y-3 rounded-xl border border-accent/25 bg-accent-soft/50 p-4">
+                        <div className="space-y-3 rounded-[2px] border border-accent/35 bg-accent-soft/60 p-4">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                               Quick bracket:
@@ -777,7 +792,7 @@ export function ProfileScreen({
                                     Math.round(profile.pastSrsContributions * (rate / 100)),
                                   )
                                 }
-                                className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-accent hover:text-accent-dark"
+                                className="rounded-[2px] border border-rule-strong bg-white px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-accent hover:text-accent-dark"
                               >
                                 {rate}% ({formatSGD(profile.pastSrsContributions * (rate / 100))})
                               </button>
@@ -802,7 +817,7 @@ export function ProfileScreen({
                                     Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
                                   )
                                 }
-                                className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink focus:border-accent"
+                                className="min-h-[40px] w-full rounded-[2px] border border-rule-strong bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink focus:border-accent"
                               />
                             </div>
                             <div>
@@ -822,7 +837,7 @@ export function ProfileScreen({
                                     Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
                                   )
                                 }
-                                className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink focus:border-accent"
+                                className="min-h-[40px] w-full rounded-[2px] border border-rule-strong bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink focus:border-accent"
                               />
                             </div>
                             <button
@@ -862,7 +877,7 @@ export function ProfileScreen({
                                   : profile.currentYear - 1
                               }
                               onChange={(e) => setPastStartYear(Number(e.target.value))}
-                              className="min-h-[36px] appearance-none rounded-lg border border-slate-300 bg-white pl-3 pr-8 py-1 text-xs font-semibold tabular-nums text-ink focus:border-accent"
+                              className="min-h-[36px] appearance-none rounded-[2px] border border-rule-strong bg-white pl-3 pr-8 py-1 text-xs font-semibold tabular-nums text-ink focus:border-accent"
                             >
                               {Array.from(
                                 { length: profile.currentYear - 2001 },
@@ -881,7 +896,7 @@ export function ProfileScreen({
                           <button
                             type="button"
                             onClick={addEarlierPastYear}
-                            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-accent hover:text-accent-dark"
+                            className="inline-flex min-h-[36px] items-center gap-1 rounded-[2px] border border-rule-strong bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-accent hover:text-accent-dark"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                             Add Earlier Year
@@ -936,7 +951,7 @@ export function ProfileScreen({
                                         ),
                                       })
                                     }
-                                    className="w-28 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
+                                    className="w-28 rounded-[2px] border border-rule-strong bg-white px-2 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
                                   />
                                 </td>
                                 <td>
@@ -953,7 +968,7 @@ export function ProfileScreen({
                                         ),
                                       })
                                     }
-                                    className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-sm tabular-nums text-ink focus:border-accent"
+                                    className="w-24 rounded-[2px] border border-rule-strong bg-white px-2 py-1 text-right text-sm tabular-nums text-ink focus:border-accent"
                                   />
                                 </td>
                                 <td>
@@ -973,7 +988,7 @@ export function ProfileScreen({
                                         ),
                                       })
                                     }
-                                    className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
+                                    className="w-24 rounded-[2px] border border-rule-strong bg-white px-2 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
                                   />
                                 </td>
                                 <td className="font-medium text-muted">
@@ -996,8 +1011,8 @@ export function ProfileScreen({
                                 </td>
                               </tr>
                             ))}
-                            <tr className="bg-slate-100 font-bold">
-                              <th scope="row" className="!bg-slate-100">
+                            <tr className="bg-surface-muted font-bold">
+                              <th scope="row" className="!bg-surface-muted">
                                 Total
                               </th>
                               <td className="text-muted">—</td>
@@ -1016,7 +1031,7 @@ export function ProfileScreen({
                       </div>
 
                       {contribMismatch && (
-                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-signal-warn-bg px-3 py-2 text-xs text-amber-900">
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brass/40 bg-signal-warn-bg px-3 py-2 text-xs text-amber-900">
                           <span>
                             Yearly contributions sum to{' '}
                             <strong>{formatSGD(totalPastRowContrib)}</strong>, while Total Past SRS
@@ -1077,7 +1092,7 @@ export function ProfileScreen({
                         onChange={() =>
                           updateField('firstContributionCohort', cohort.id as FirstContributionCohort)
                         }
-                        className="h-4 w-4 accent-[#0f766e]"
+                        className="h-4 w-4 accent-[#196a5e]"
                       />
                       {cohort.label}
                     </span>
@@ -1090,10 +1105,10 @@ export function ProfileScreen({
         </section>
 
         {/* Section 2: Income & Contributions (Simple vs Detailed) */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-5 flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
+        <section className="rounded-[2px] border border-rule-strong border-t-[3px] border-t-ink bg-surface p-6">
+          <div className="mb-5 flex flex-col gap-4 border-b border-rule pb-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h3 className="text-lg font-bold text-ink">2. Salary, Reliefs &amp; Yearly SRS Contribution</h3>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brass-dark">Section 02</p><h3 className="mt-0.5 font-serif text-2xl font-medium text-ink">Salary, Reliefs &amp; Yearly SRS Contribution</h3>
               <p className="mt-0.5 text-sm text-muted">
                 Your salary determines which progressive IRAS bracket your SRS tax savings fall in.
               </p>
@@ -1102,7 +1117,7 @@ export function ProfileScreen({
             {/* Simple vs Detailed Mode Toggle */}
             <fieldset className="shrink-0">
               <legend className="sr-only">Income input mode</legend>
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+              <div className="inline-flex rounded-[2px] border border-rule-strong bg-surface-muted p-0.5">
                 {(
                   [
                     { id: 'simple', label: 'Simple' },
@@ -1156,7 +1171,7 @@ export function ProfileScreen({
                       value={displayNumber('annualSalary', profile.annualSalary)}
                       onChange={(e) => handleNumericChange('annualSalary', e.target.value)}
                       aria-describedby="hint-salary"
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                      className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                     />
                   </div>
                   <p id="hint-salary" className="mt-1 text-xs text-muted">
@@ -1182,7 +1197,7 @@ export function ProfileScreen({
                       value={displayNumber('existingReliefs', profile.existingReliefs)}
                       onChange={(e) => handleNumericChange('existingReliefs', e.target.value)}
                       aria-describedby="hint-reliefs"
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                      className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                     />
                   </div>
                   <p id="hint-reliefs" className="mt-1 text-xs text-muted">
@@ -1226,7 +1241,7 @@ export function ProfileScreen({
                         )
                       }
                       aria-invalid={Boolean(errors.annualContribution)}
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                      className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                     />
                   </div>
                   {errors.annualContribution ? (
@@ -1242,7 +1257,7 @@ export function ProfileScreen({
               </div>
 
               {/* Inline Live Tax Savings Strip + Derivation */}
-              <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="space-y-3 rounded-[2px] border border-rule bg-surface-muted p-4">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
@@ -1284,8 +1299,8 @@ export function ProfileScreen({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2 border-t border-slate-200 pt-3 sm:grid-cols-3">
-                  <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                <div className="grid grid-cols-1 gap-2 border-t border-rule pt-3 sm:grid-cols-3">
+                  <div className="rounded-[2px] border border-rule bg-white px-3 py-2">
                     <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                       Tax without SRS
                     </div>
@@ -1296,7 +1311,7 @@ export function ProfileScreen({
                       On {formatSGD(simplePreview.ciBefore)} chargeable income
                     </div>
                   </div>
-                  <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                  <div className="rounded-[2px] border border-rule bg-white px-3 py-2">
                     <div className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                       Tax with SRS
                     </div>
@@ -1307,7 +1322,7 @@ export function ProfileScreen({
                       On {formatSGD(simplePreview.ciAfter)} chargeable income
                     </div>
                   </div>
-                  <div className="rounded-lg border border-emerald-200 bg-signal-win-bg/70 px-3 py-2">
+                  <div className="rounded-lg border border-accent/35 bg-signal-win-bg px-3 py-2">
                     <div className="text-[11px] font-semibold uppercase tracking-wide text-emerald-900">
                       How it&apos;s worked out
                     </div>
@@ -1325,7 +1340,7 @@ export function ProfileScreen({
               </div>
 
               {simplePreview.reliefRoom < profile.annualContribution && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-signal-warn-bg px-4 py-3 text-sm text-amber-900">
+                <div className="flex items-start gap-2.5 rounded-xl border border-brass/40 bg-signal-warn-bg px-4 py-3 text-sm text-amber-900">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-signal-warn" aria-hidden="true" />
                   <p>
                     Only <strong>{formatSGD(simplePreview.deductible)}</strong> of your{' '}
@@ -1342,7 +1357,7 @@ export function ProfileScreen({
           ) : (
             <div className="space-y-4">
               {/* Auto-fill Growth Toolbar */}
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:flex-row lg:items-end lg:justify-between">
+              <div className="flex flex-col gap-3 rounded-[2px] border border-rule bg-surface-muted p-4 lg:flex-row lg:items-end lg:justify-between">
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
                     <label htmlFor="detail-base-salary" className="mb-1 block text-xs font-semibold text-muted">
@@ -1356,7 +1371,7 @@ export function ProfileScreen({
                       onChange={(e) =>
                         updateField('annualSalary', Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))))
                       }
-                      className="min-h-[40px] w-36 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink"
+                      className="min-h-[40px] w-36 rounded-[2px] border border-rule-strong bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink"
                     />
                   </div>
                   <div>
@@ -1371,7 +1386,7 @@ export function ProfileScreen({
                       max="50"
                       value={growthRatePct}
                       onChange={(e) => setGrowthRatePct(parseSafeNumber(e.target.value, 0))}
-                      className="min-h-[40px] w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink"
+                      className="min-h-[40px] w-24 rounded-[2px] border border-rule-strong bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-ink"
                     />
                   </div>
                   <button
@@ -1386,14 +1401,14 @@ export function ProfileScreen({
                 <button
                   type="button"
                   onClick={resetDetailedToSimple}
-                  className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-slate-400 hover:text-ink"
+                  className="min-h-[40px] rounded-[2px] border border-rule-strong bg-white px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-slate-400 hover:text-ink"
                 >
                   Reset All Rows to Flat Salary
                 </button>
               </div>
 
               {accumYears.length === 0 ? (
-                <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-muted">
+                <p className="rounded-[2px] border border-rule bg-surface-muted p-4 text-sm text-muted">
                   You are already at or past your locked-in statutory retirement age ({lockedAge}),
                   so there are no future accumulation years to edit.
                 </p>
@@ -1452,7 +1467,7 @@ export function ProfileScreen({
                                     salary: Math.max(0, Math.round(parseSafeNumber(e.target.value, 0))),
                                   })
                                 }
-                                className="w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
+                                className="w-28 rounded-[2px] border border-rule-strong bg-white px-2.5 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
                               />
                             </td>
                             <td>
@@ -1469,7 +1484,7 @@ export function ProfileScreen({
                                     ),
                                   })
                                 }
-                                className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm tabular-nums text-ink focus:border-accent"
+                                className="w-24 rounded-[2px] border border-rule-strong bg-white px-2.5 py-1 text-right text-sm tabular-nums text-ink focus:border-accent"
                               />
                             </td>
                             <td>
@@ -1486,7 +1501,7 @@ export function ProfileScreen({
                                     ),
                                   })
                                 }
-                                className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
+                                className="w-24 rounded-[2px] border border-rule-strong bg-white px-2.5 py-1 text-right text-sm font-semibold tabular-nums text-ink focus:border-accent"
                               />
                             </td>
                             <td className="font-medium text-muted">{formatPct(marginalPct, 1)}</td>
@@ -1511,10 +1526,10 @@ export function ProfileScreen({
         </section>
 
         {/* Section 3: Retirement Taxable Income */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-[2px] border border-rule-strong border-t-[3px] border-t-ink bg-surface p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.4fr_1fr] md:items-center">
             <div>
-              <h3 className="text-lg font-bold text-ink">3. Other Taxable Income in Retirement</h3>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brass-dark">Section 03</p><h3 className="mt-0.5 font-serif text-2xl font-medium text-ink">Other Taxable Income in Retirement</h3>
               <p className="mt-0.5 text-sm text-muted">
                 Rental income, part-time consulting, or dividends from REITs/shares taxed as income
                 during your 10-year SRS withdrawal window.{' '}
@@ -1538,7 +1553,7 @@ export function ProfileScreen({
                   placeholder="0"
                   value={displayNumber('otherRetirementIncome', profile.otherRetirementIncome)}
                   onChange={(e) => handleNumericChange('otherRetirementIncome', e.target.value)}
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
+                  className="min-h-[48px] w-full rounded-[2px] border border-rule-strong bg-white py-2 pl-9 pr-3 font-semibold tabular-nums text-ink placeholder:font-normal placeholder:text-slate-400 focus:border-accent"
                 />
               </div>
             </div>
@@ -1546,9 +1561,9 @@ export function ProfileScreen({
         </section>
 
         {/* Sticky Submit Bar */}
-        <div className="flex flex-col items-stretch justify-between gap-4 rounded-2xl border border-accent/25 bg-ink px-6 py-5 text-white shadow-lg sm:flex-row sm:items-center">
+        <div className="flex flex-col items-stretch justify-between gap-4 rounded-[2px] border border-ink border-t-[3px] border-t-brass bg-ink px-6 py-5 text-canvas sm:flex-row sm:items-center">
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-teal-300">
+            <div className="flex items-center gap-2 text-sm font-semibold text-brass-light">
               {hasValidAge ? (
                 <>
                   <span>{accumYears.length} contribution yrs</span>
@@ -1559,14 +1574,14 @@ export function ProfileScreen({
                 <span>Enter your age above to see your timeline (or pick a quick preset)</span>
               )}
             </div>
-            <p className="mt-0.5 text-xs text-slate-300">
+            <p className="mt-0.5 text-xs text-canvas/75">
               Next: Fine-tune yearly investment returns (including 50%/yr stress tests) &amp; compare
               SRS vs direct cash investing.
             </p>
           </div>
           <button
             type="submit"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-teal-400"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-[2px] bg-brass px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-brass-dark"
           >
             Model My SRS Scenario
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1575,6 +1590,7 @@ export function ProfileScreen({
       </form>
 
       <DisclaimerFooter />
+      </div>
     </div>
   );
 }

@@ -4,13 +4,18 @@
 
 @layer base {
   html {
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    background-color: #f4f1ea;
+    color: #10201f;
   }
 
   body {
     @apply bg-canvas text-ink;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-image:
+      linear-gradient(to right, rgba(16, 32, 31, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 32, 31, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
   input[type='text'],
@@ -20,7 +25,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid #0f766e;
+    outline: 2px solid #196a5e;
     outline-offset: 2px;
   }
 
@@ -37,64 +42,71 @@
   }
 }
 
-/* Tabular numerals for aligned financial columns */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Styled native range slider */
+/* Signature double-hairline editorial divider */
+.double-rule {
+  height: 4px;
+  border-top: 1px solid #b8b09e;
+  border-bottom: 1px solid #d5cec0;
+}
+
+/* Crisp architectural range slider */
 input[type='range'].srs-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px;
-  border-radius: 9999px;
-  background: #e2e8f0;
+  height: 4px;
+  border-radius: 1px;
+  background: #d5cec0;
   cursor: pointer;
 }
 
 input[type='range'].srs-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 9999px;
-  background: #0f766e;
-  border: 3px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
-  transition: transform 0.12s ease;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #10201f;
+  border: 2px solid #fdfbf7;
+  box-shadow: 0 1px 3px rgba(16, 32, 31, 0.35);
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 input[type='range'].srs-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
+  background: #196a5e;
+  transform: scale(1.08);
 }
 
 input[type='range'].srs-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 9999px;
-  background: #0f766e;
-  border: 3px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
-  transition: transform 0.12s ease;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #10201f;
+  border: 2px solid #fdfbf7;
+  box-shadow: 0 1px 3px rgba(16, 32, 31, 0.35);
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
-/* Responsive sticky data table wrapper (per modern-web-guidance) */
+/* Sticky responsive archival ledger table */
 .table-wrapper {
   overflow: auto;
   max-inline-size: 100%;
   max-block-size: min(560px, 72vh);
   container-type: inline-size;
-  border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border-radius: 2px;
+  border: 1px solid #b8b09e;
+  background: #fdfbf7;
 }
 
 .srs-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .srs-table thead {
@@ -104,12 +116,16 @@ input[type='range'].srs-slider::-moz-range-thumb {
 }
 
 .srs-table thead th {
-  background: #f8fafc;
-  border-bottom: 1px solid #cbd5e1;
-  color: #334155;
+  background: #10201f;
+  border-bottom: 2px solid #a6781e;
+  color: #f4f1ea;
+  font-family: 'DM Sans', ui-sans-serif, sans-serif;
+  font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-align: right;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.75rem;
   white-space: nowrap;
 }
 
@@ -118,44 +134,47 @@ input[type='range'].srs-slider::-moz-range-thumb {
   inset-inline-start: 0;
   z-index: 3;
   text-align: left;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid rgba(244, 241, 234, 0.18);
 }
 
 .srs-table tbody th {
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-  background: #ffffff;
+  background: #fdfbf7;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
   font-weight: 600;
   text-align: left;
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
-  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e6e0d4;
+  border-right: 1px solid #d5cec0;
   white-space: nowrap;
 }
 
 .srs-table tbody td {
   text-align: right;
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #e6e0d4;
   white-space: nowrap;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
 .srs-table tbody tr:hover th,
 .srs-table tbody tr:hover td {
-  background: #f8fafc;
+  background: #f0ece3;
 }
 
 .srs-table tbody tr.phase-drawdown th {
-  background: #f0fdfa;
+  background: #ecf5f3;
 }
 
 .srs-table tbody tr.phase-drawdown td {
-  background: #f7fefc;
+  background: #f3f9f7;
 }
 
 .srs-table tbody tr.phase-drawdown:hover th,
 .srs-table tbody tr.phase-drawdown:hover td {
-  background: #e6f9f6;
+  background: #e1efec;
 }

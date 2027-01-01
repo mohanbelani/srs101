@@ -92,9 +92,9 @@ export function ChartsPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      {/* Accessible Tab Bar */}
-      <div className="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-0 sm:flex-row sm:items-end sm:justify-between">
+    <section className="rounded-[2px] border border-rule-strong bg-surface p-6">
+      {/* Editorial Tab Bar */}
+      <div className="mb-5 flex flex-col gap-3 border-b border-rule sm:flex-row sm:items-end sm:justify-between">
         <div
           role="tablist"
           aria-label="Analysis charts"
@@ -112,15 +112,15 @@ export function ChartsPanel({
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`relative whitespace-nowrap px-3.5 pb-3 pt-1 text-sm font-semibold transition ${
-                  selected ? 'text-accent-dark' : 'text-muted hover:text-ink'
+                className={`relative whitespace-nowrap px-4 pb-3 pt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition ${
+                  selected ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
                 {selected && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 border-b-[3px] border-accent"
+                    className="absolute inset-x-0 bottom-0 border-b-[3px] border-brass"
                   />
                 )}
               </button>
@@ -131,26 +131,32 @@ export function ChartsPanel({
 
       {/* Chart 1: Wealth Trajectory */}
       <div role="tabpanel" aria-labelledby="tab-wealth" hidden={activeTab !== 'wealth'}>
-        <p className="mb-3 text-xs text-muted">
-          Compares total wealth of the <strong>SRS Path</strong> (SRS balance + reinvested tax
-          savings + net withdrawals) against <strong>Direct Cash Investing</strong> (same gross
-          cash outlay, zero withdrawal tax).
+        <p className="mb-4 text-xs text-muted">
+          Compares total wealth of the <strong className="text-ink">SRS Path</strong> (SRS balance +
+          reinvested tax savings + net withdrawals) against{' '}
+          <strong className="text-ink">Direct Cash Investing</strong> (same gross cash outlay,
+          zero withdrawal tax).
         </p>
         <div className="h-[340px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={wealthChartData} margin={{ top: 10, right: 12, left: 4, bottom: 0 }}>
               <defs>
                 <linearGradient id="gradSrs" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0F766E" stopOpacity={0.22} />
-                  <stop offset="95%" stopColor="#0F766E" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#196A5E" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="#196A5E" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#475569' }} />
+              <CartesianGrid strokeDasharray="2 4" stroke="#D5CEC0" />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 11, fill: '#576765', fontFamily: 'IBM Plex Mono' }}
+                stroke="#B8B09E"
+              />
               <YAxis
                 tickFormatter={(v: number) => formatSGD(v, true)}
-                tick={{ fontSize: 11, fill: '#475569' }}
-                width={74}
+                tick={{ fontSize: 11, fill: '#576765', fontFamily: 'IBM Plex Mono' }}
+                stroke="#B8B09E"
+                width={76}
               />
               <Tooltip
                 formatter={(value: number, name: string) => [formatSGD(value), name]}
@@ -159,21 +165,24 @@ export function ChartsPanel({
                   return `${label} (Age ${pt?.age ?? ''} · ${pt?.phase ?? ''})`;
                 }}
                 contentStyle={{
-                  borderRadius: '12px',
-                  border: '1px solid #CBD5E1',
+                  borderRadius: '2px',
+                  border: '1px solid #B8B09E',
+                  backgroundColor: '#FDFBF7',
+                  fontFamily: 'IBM Plex Mono',
                   fontSize: '12px',
+                  color: '#10201F',
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: '12px' }} />
+              <Legend wrapperStyle={{ fontSize: '11px', fontFamily: 'DM Sans' }} />
               {retirementYearLabel && (
                 <ReferenceLine
                   x={retirementYearLabel}
-                  stroke="#B45309"
+                  stroke="#A6781E"
                   strokeDasharray="4 4"
                   label={{
                     value: `Age ${result.summary.lockedRetirementAge} Drawdown`,
                     position: 'insideTopLeft',
-                    fill: '#92400E',
+                    fill: '#7C5710',
                     fontSize: 11,
                     fontWeight: 600,
                   }}
@@ -183,7 +192,7 @@ export function ChartsPanel({
                 type="monotone"
                 dataKey="srsPath"
                 name="SRS Path (Total Wealth)"
-                stroke="#0F766E"
+                stroke="#196A5E"
                 strokeWidth={2.5}
                 fill="url(#gradSrs)"
               />
@@ -191,7 +200,7 @@ export function ChartsPanel({
                 type="monotone"
                 dataKey="directCash"
                 name="Direct Cash Benchmark"
-                stroke="#334155"
+                stroke="#10201F"
                 strokeWidth={2}
                 strokeDasharray="5 4"
                 dot={false}
@@ -200,7 +209,7 @@ export function ChartsPanel({
                 type="monotone"
                 dataKey="srsGross"
                 name="SRS Account Balance Only"
-                stroke="#0EA5E9"
+                stroke="#A6781E"
                 strokeWidth={1.75}
                 dot={false}
               />
@@ -211,40 +220,47 @@ export function ChartsPanel({
 
       {/* Chart 2: Tax Saved vs Paid */}
       <div role="tabpanel" aria-labelledby="tab-taxes" hidden={activeTab !== 'taxes'}>
-        <p className="mb-3 text-xs text-muted">
-          Nominal income tax saved each contribution year (green) compared against withdrawal tax
-          and any early penalties during the 10-year drawdown window (amber/red).
+        <p className="mb-4 text-xs text-muted">
+          Nominal income tax saved each contribution year (verdigris) compared against withdrawal
+          tax and any early penalties during the 10-year drawdown window (brass).
         </p>
         <div className="h-[340px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={taxChartData} margin={{ top: 10, right: 12, left: 4, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#475569' }} />
+              <CartesianGrid strokeDasharray="2 4" stroke="#D5CEC0" />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 11, fill: '#576765', fontFamily: 'IBM Plex Mono' }}
+                stroke="#B8B09E"
+              />
               <YAxis
                 tickFormatter={(v: number) => formatSGD(v, true)}
-                tick={{ fontSize: 11, fill: '#475569' }}
-                width={74}
+                tick={{ fontSize: 11, fill: '#576765', fontFamily: 'IBM Plex Mono' }}
+                stroke="#B8B09E"
+                width={76}
               />
               <Tooltip
                 formatter={(value: number, name: string) => [formatSGD(value), name]}
                 contentStyle={{
-                  borderRadius: '12px',
-                  border: '1px solid #CBD5E1',
+                  borderRadius: '2px',
+                  border: '1px solid #B8B09E',
+                  backgroundColor: '#FDFBF7',
+                  fontFamily: 'IBM Plex Mono',
                   fontSize: '12px',
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: '12px' }} />
+              <Legend wrapperStyle={{ fontSize: '11px', fontFamily: 'DM Sans' }} />
               <Bar
                 dataKey="taxSaved"
                 name="Income Tax Saved"
-                fill="#047857"
-                radius={[4, 4, 0, 0]}
+                fill="#196A5E"
+                radius={[1, 1, 0, 0]}
               />
               <Bar
                 dataKey="taxPaid"
                 name="Withdrawal Tax (+ Penalty)"
-                fill="#D97706"
-                radius={[4, 4, 0, 0]}
+                fill="#A6781E"
+                radius={[1, 1, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>
@@ -253,47 +269,51 @@ export function ChartsPanel({
 
       {/* Chart 3: Return Sensitivity (0% to 60%) */}
       <div role="tabpanel" aria-labelledby="tab-sensitivity" hidden={activeTab !== 'sensitivity'}>
-        <p className="mb-3 text-xs text-muted">
-          Sweeps uniform accumulation return from <strong>0% to 60%/yr</strong> (holding your
-          current drawdown return, fee drag, and tax-savings reinvestment choice constant) to show
-          exactly where nominal exit tax overtakes nominal tax saved.
+        <p className="mb-4 text-xs text-muted">
+          Sweeps uniform accumulation return from <strong className="text-ink">0% to 60%/yr</strong>{' '}
+          (holding your current drawdown return, fee drag, and tax-savings reinvestment choice
+          constant) to show exactly where nominal exit tax overtakes nominal tax saved.
         </p>
         <div className="h-[340px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={sensitivityData} margin={{ top: 10, right: 12, left: 4, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <CartesianGrid strokeDasharray="2 4" stroke="#D5CEC0" />
               <XAxis
                 dataKey="returnPct"
                 type="number"
                 domain={[0, 60]}
                 tickFormatter={(v: number) => `${v}%`}
-                tick={{ fontSize: 12, fill: '#475569' }}
+                tick={{ fontSize: 11, fill: '#576765', fontFamily: 'IBM Plex Mono' }}
+                stroke="#B8B09E"
               />
               <YAxis
                 tickFormatter={(v: number) => formatSGD(v, true)}
-                tick={{ fontSize: 11, fill: '#475569' }}
-                width={74}
+                tick={{ fontSize: 11, fill: '#576765', fontFamily: 'IBM Plex Mono' }}
+                stroke="#B8B09E"
+                width={76}
               />
               <Tooltip
                 formatter={(value: number, name: string) => [formatSGD(value), name]}
                 labelFormatter={(label: number) => `Annual Return: ${formatPct(label, 0)}`}
                 contentStyle={{
-                  borderRadius: '12px',
-                  border: '1px solid #CBD5E1',
+                  borderRadius: '2px',
+                  border: '1px solid #B8B09E',
+                  backgroundColor: '#FDFBF7',
+                  fontFamily: 'IBM Plex Mono',
                   fontSize: '12px',
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: '12px' }} />
-              <ReferenceLine y={0} stroke="#64748B" strokeWidth={1} />
+              <Legend wrapperStyle={{ fontSize: '11px', fontFamily: 'DM Sans' }} />
+              <ReferenceLine y={0} stroke="#576765" strokeWidth={1} />
               {nominalCrossoverReturnPct !== null && (
                 <ReferenceLine
                   x={nominalCrossoverReturnPct}
-                  stroke="#B45309"
+                  stroke="#9E2A2B"
                   strokeDasharray="4 4"
                   label={{
                     value: `Nominal Flip ~${formatPct(nominalCrossoverReturnPct, 1)}`,
                     position: 'insideTopRight',
-                    fill: '#92400E',
+                    fill: '#9E2A2B',
                     fontSize: 11,
                     fontWeight: 600,
                   }}
@@ -303,7 +323,7 @@ export function ChartsPanel({
                 type="monotone"
                 dataKey="nominalTaxSaved"
                 name="Nominal Tax Saved"
-                stroke="#047857"
+                stroke="#196A5E"
                 strokeWidth={2.5}
                 dot={{ r: 2.5 }}
               />
@@ -311,7 +331,7 @@ export function ChartsPanel({
                 type="monotone"
                 dataKey="nominalTaxPaid"
                 name="Nominal Exit Tax Paid"
-                stroke="#D97706"
+                stroke="#A6781E"
                 strokeWidth={2.5}
                 dot={{ r: 2.5 }}
               />
