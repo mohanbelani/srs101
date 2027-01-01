@@ -69,12 +69,14 @@ export function DisclaimerFooter({ showMethodology = false }: DisclaimerFooterPr
           <div className="space-y-2">
             <p>
               <strong className="text-ink">Privacy &amp; Local Browser Storage:</strong> This tool
-              does not collect, transmit, or routinely save any of your data in any external
+              does not collect, transmit, or routinely save any of your inputs in any external
               database or server. All calculations run strictly in your browser. Any inputs you
               enter are stored only in your device&apos;s local browser storage (
               <code className="font-mono text-[11px]">localStorage</code>) so they remain intact
               when you refresh the page—you can clear them anytime using the{' '}
               <strong className="text-ink">Reset</strong> button or by clearing your browser data.
+              Anonymous, cookieless page-view counts are measured via Vercel Web Analytics (no
+              financial inputs are ever sent).
             </p>
             <p>
               <strong className="text-ink">

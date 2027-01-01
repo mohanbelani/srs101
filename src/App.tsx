@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ArrowLeft, Calculator, ShieldCheck } from 'lucide-react';
 import { ProfileScreen } from './components/ProfileScreen';
 import { ThesisHero } from './components/ThesisHero';
@@ -310,6 +311,7 @@ export function App() {
           </main>
         </>
       )}
+      <Analytics />
     </div>
   );
 }
